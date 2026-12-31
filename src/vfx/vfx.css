@@ -1,0 +1,337 @@
+/* ==========================================================
+   ZENRISE DIGITECH — BFX / VFX SYSTEM
+   ========================================================== */
+
+/* 1. Silk Page Transition Curtain */
+.silk-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 40%, #1e1e1e 0%, #141414 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.65s var(--ease-cinematic), transform 0.75s var(--ease-cinematic);
+}
+
+.silk-curtain.is-done {
+  opacity: 0;
+  transform: translateY(-18px) scale(1.02);
+}
+
+.silk-curtain-sheen {
+  width: 140px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-orange-red), transparent);
+  animation: silkSweep 0.7s var(--ease-cinematic) forwards;
+}
+
+@keyframes silkSweep {
+  0% { transform: scaleX(0.1); opacity: 0; }
+  50% { transform: scaleX(1.2); opacity: 1; }
+  100% { transform: scaleX(2.4); opacity: 0; }
+}
+
+/* 2. Sunset Scroll Ambient Horizon */
+.sunset-scroll-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 900;
+  background: linear-gradient(90deg, #ff522a, #ff8b5e, #ff522a);
+  transform-origin: left center;
+  transform: scaleX(var(--sunset-progress, 0));
+  box-shadow: 0 0 14px rgba(255, 82, 42, 0.55);
+  pointer-events: none;
+}
+
+.sunset-ambient-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    900px circle at 50% calc(15% + var(--sunset-progress, 0) * 65%),
+    rgba(255, 82, 42, calc(0.06 + var(--sunset-progress, 0) * 0.08)),
+    transparent 65%
+  );
+}
+
+/* 3. Interactive Cursor Aura */
+.cursor-aura {
+  position: fixed;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  transform: translate3d(-50%, -50%, 0);
+  background: radial-gradient(circle, rgba(255, 82, 42, 0.09) 0%, rgba(255, 82, 42, 0.02) 45%, transparent 72%);
+  transition: opacity 0.3s ease;
+  will-change: left, top;
+}
+
+/* 4. Animated Gradient Background */
+.animated-gradient-bg {
+  position: relative;
+  background:
+    radial-gradient(60% 60% at 15% 15%, rgba(255, 82, 42, 0.16), transparent 65%),
+    radial-gradient(50% 55% at 85% 25%, rgba(255, 130, 80, 0.1), transparent 65%),
+    linear-gradient(160deg, #141414 0%, #1a1a1c 50%, #141414 100%);
+  background-size: 160% 160%;
+  animation: gradientDrift 16s ease-in-out infinite alternate;
+}
+
+@keyframes gradientDrift {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 60%; }
+}
+
+/* 5. Flashlight Interaction Stage */
+.flashlight-stage {
+  position: relative;
+  overflow: hidden;
+}
+
+.flashlight-beam {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    460px circle at var(--fx-x, 50%) var(--fx-y, 35%),
+    rgba(255, 82, 42, 0.14),
+    rgba(255, 255, 255, 0.03) 35%,
+    transparent 70%
+  );
+  transition: opacity 0.35s ease;
+  z-index: 1;
+}
+
+/* 6. Liquid Glass UI + 3D Tilt Card */
+.liquid-glass-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.02));
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.35s var(--ease-cinematic),
+    border-color 0.3s ease,
+    box-shadow 0.35s ease;
+  will-change: transform;
+}
+
+.liquid-glass-card:hover {
+  border-color: rgba(255, 82, 42, 0.45);
+  box-shadow: 0 28px 60px -20px rgba(0, 0, 0, 0.65), 0 0 30px -10px rgba(255, 82, 42, 0.2);
+}
+
+.liquid-glass-specular {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    320px circle at var(--tilt-x, 50%) var(--tilt-y, 50%),
+    rgba(255, 255, 255, 0.12),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.liquid-glass-card:hover .liquid-glass-specular {
+  opacity: 1;
+}
+
+/* 7. Pond Ripple Effect */
+.pond-ripple-dot {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  border: 1.5px solid rgba(255, 82, 42, 0.65);
+  background: radial-gradient(circle, rgba(255, 82, 42, 0.22), transparent 70%);
+  animation: pondRippleExpand 0.8s var(--ease-cinematic) forwards;
+  z-index: 4;
+}
+
+@keyframes pondRippleExpand {
+  0% {
+    width: 12px;
+    height: 12px;
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  100% {
+    width: 280px;
+    height: 280px;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+}
+
+/* 8. Ink Reveal & Smooth Scroll Reveal */
+.ink-reveal {
+  opacity: 0;
+  clip-path: inset(0 0 18% 0);
+  transform: translateY(22px);
+  transition:
+    opacity 0.75s var(--ease-cinematic),
+    clip-path 0.85s var(--ease-cinematic),
+    transform 0.75s var(--ease-cinematic);
+}
+
+.ink-reveal.is-visible {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  transform: translateY(0);
+}
+
+/* 9. Paper Burn Reveal */
+.paper-burn-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.paper-burn-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1e1e1e, #141414);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1.5rem;
+  text-align: center;
+  transition:
+    clip-path 0.9s var(--ease-cinematic),
+    opacity 0.6s ease;
+  clip-path: circle(150% at 50% 50%);
+  z-index: 3;
+}
+
+.paper-burn-card.is-burned .paper-burn-overlay {
+  clip-path: circle(0% at 88% 14%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.paper-burn-ember {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px rgba(255, 82, 42, 0.35);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  z-index: 4;
+}
+
+.paper-burn-card.is-burned .paper-burn-ember {
+  animation: emberFlash 0.95s ease-out forwards;
+}
+
+@keyframes emberFlash {
+  0% { opacity: 0.9; box-shadow: inset 0 0 40px rgba(255, 82, 42, 0.75); }
+  100% { opacity: 0; box-shadow: inset 0 0 0 rgba(255, 82, 42, 0); }
+}
+
+/* 10. Glass Shatter Transition */
+.glass-shatter-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-shatter-shards {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  z-index: 3;
+}
+
+.glass-shard {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  transition: transform 0.75s var(--ease-cinematic), opacity 0.65s ease;
+}
+
+.glass-shatter-card.is-shattered .glass-shard:nth-child(odd) {
+  transform: translate3d(-24px, -28px, 0) rotate(-14deg) scale(0.75);
+  opacity: 0;
+}
+
+.glass-shatter-card.is-shattered .glass-shard:nth-child(even) {
+  transform: translate3d(26px, 24px, 0) rotate(16deg) scale(0.75);
+  opacity: 0;
+}
+
+/* 11. Magnetic Button + Elastic Bounce */
+.magnetic-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  transition:
+    transform 0.35s var(--ease-spring),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+.magnetic-btn:active {
+  transform: scale(0.96) !important;
+}
+
+/* 12. Floating Text & Smooth Return */
+.floating-ambient {
+  animation: gentleFloat 5.2s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .silk-curtain,
+  .animated-gradient-bg,
+  .floating-ambient,
+  .pond-ripple-dot,
+  .ink-reveal,
+  .liquid-glass-card,
+  .magnetic-btn {
+    animation: none !important;
+    transition: opacity 0.2s ease !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  .ink-reveal {
+    opacity: 1 !important;
+  }
+}
+
+.reduced-motion-active .animated-gradient-bg,
+.reduced-motion-active .floating-ambient {
+  animation: none !important;
+}
+
+.reduced-motion-active .ink-reveal {
+  opacity: 1 !important;
+  clip-path: none !important;
+  transform: none !important;
+}
