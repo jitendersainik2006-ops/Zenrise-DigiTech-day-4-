@@ -62,11 +62,11 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="footer-col">
-          <h4>Website Series</h4>
+          <h4>Explore Zenrise</h4>
           <ul>
             {SERIES_PROJECTS.map((item) => (
-              <li key={item.day} className="footer-series-item">
-                <span className="footer-series-day">{item.day}</span>
+              <li key={item.code} className="footer-series-item">
+                <span className="footer-series-day">{item.code}</span>
                 <span>{item.label}</span>
               </li>
             ))}
@@ -76,7 +76,7 @@ export const Footer: React.FC = () => {
 
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} {COMPANY_INFO.name} All rights reserved.</span>
-        <span>Day 04 · Premium Contact Us + Interactive Physics &amp; BFX/VFX</span>
+        <span>Zenrise DigiTech — Contact Us · Interactive Physics &amp; BFX/VFX</span>
       </div>
     </footer>
   );

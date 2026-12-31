@@ -32,7 +32,7 @@ export const Navbar: React.FC<NavbarProps> = ({ reducedMotion, onToggleMotion })
           />
           <div className="brand-meta">
             <span className="brand-name">{COMPANY_INFO.shortName}</span>
-            <span className="brand-day-pill">DAY 04 · CONTACT</span>
+            <span className="brand-day-pill">CONTACT US</span>
           </div>
         </a>
 

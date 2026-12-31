@@ -21,7 +21,7 @@ export const ContactHero: React.FC<ContactHeroProps> = ({
           <div className="hero-copy">
             <div className="hero-eyebrow-row">
               <span className="eyebrow-dot" aria-hidden="true" />
-              <span className="eyebrow-text">ZENRISE DIGITECH PVT. LTD. · DAY 04</span>
+              <span className="eyebrow-text">ZENRISE DIGITECH PVT. LTD. · CONTACT US</span>
             </div>
 
             <div className="hero-particle-wrap">
@@ -117,13 +117,13 @@ export const ContactHero: React.FC<ContactHeroProps> = ({
                 </button>
               </div>
 
-              <div className="series-strip" aria-label="Zenrise website series">
+              <div className="series-strip" aria-label="Zenrise website pages">
                 {SERIES_PROJECTS.map((item) => (
                   <div
-                    key={item.day}
-                    className={`series-pill ${item.day === 'DAY 04' ? 'is-active' : ''}`}
+                    key={item.code}
+                    className={`series-pill ${item.active ? 'is-active' : ''}`}
                   >
-                    <span className="series-day">{item.day}</span>
+                    <span className="series-day">{item.code}</span>
                     <span className="series-label">{item.label}</span>
                   </div>
                 ))}

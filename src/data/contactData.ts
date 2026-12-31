@@ -68,8 +68,8 @@ export const BUDGET_OPTIONS = [
 ] as const;
 
 export const SERIES_PROJECTS = [
-  { day: 'DAY 01', label: 'About Us', note: 'Brand Story & Vision' },
-  { day: 'DAY 02', label: 'Home', note: 'Flagship Experience' },
-  { day: 'DAY 03', label: 'Services', note: '3D VFX Capabilities' },
-  { day: 'DAY 04', label: 'Contact Us', note: 'Active · Physics & Wind Studio' },
+  { code: '01', label: 'About Us', note: 'Brand Story & Vision', active: false },
+  { code: '02', label: 'Home', note: 'Flagship Experience', active: false },
+  { code: '03', label: 'Services', note: '3D VFX Capabilities', active: false },
+  { code: '04', label: 'Contact Us', note: 'Active · Physics & Wind Studio', active: true },
 ] as const;
