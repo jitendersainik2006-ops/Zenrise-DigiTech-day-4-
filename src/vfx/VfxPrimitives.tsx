@@ -343,7 +343,7 @@ export const ParticleTextBadge: React.FC<{
     if (!ctx) return;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = 340;
+    const w = 360;
     const h = 48;
     canvas.width = w * dpr;
     canvas.height = h * dpr;
@@ -361,7 +361,7 @@ export const ParticleTextBadge: React.FC<{
 
     // Sample text pixels
     ctx.clearRect(0, 0, w, h);
-    ctx.font = '700 22px "Space Grotesk", sans-serif';
+    ctx.font = '700 20px "Space Grotesk", sans-serif';
     ctx.fillStyle = '#FFFFFF';
     ctx.textBaseline = 'middle';
     ctx.fillText(text, 4, h / 2);
@@ -445,7 +445,7 @@ export const ParticleTextBadge: React.FC<{
       className="particle-text-canvas"
       aria-label={text}
       role="img"
-      style={{ width: 340, height: 48, maxWidth: '100%' }}
+      style={{ width: 360, height: 48, maxWidth: '100%' }}
     />
   );
 };
