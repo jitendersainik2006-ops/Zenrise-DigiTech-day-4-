@@ -34,6 +34,20 @@ export const COMPANY_INFO = {
   },
 } as const;
 
+/**
+ * Easy to update with an exact street pin/coordinates later.
+ */
+export const OFFICE_LOCATION = {
+  cityRegion: 'Bengaluru, Karnataka, India',
+  note: 'Regional headquarters & digital strategy hub. Exact street pin can be updated anytime without changing layout.',
+  embedUrl:
+    'https://maps.google.com/maps?q=Bengaluru%2C+Karnataka%2C+India&t=&z=12&ie=UTF8&iwloc=&output=embed',
+  viewMapUrl:
+    'https://www.google.com/maps/search/?api=1&query=Bengaluru%2C+Karnataka%2C+India',
+  directionsUrl:
+    'https://www.google.com/maps/dir/?api=1&destination=Bengaluru%2C+Karnataka%2C+India',
+} as const;
+
 export const SERVICE_OPTIONS = [
   'Digital Marketing',
   'Web Development',

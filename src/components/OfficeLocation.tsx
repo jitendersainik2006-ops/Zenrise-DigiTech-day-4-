@@ -1,7 +1,7 @@
 import React from 'react';
-import { MapPin, Navigation, Clock } from 'lucide-react';
-import { COMPANY_INFO } from '../data/contactData';
-import { InkReveal } from '../vfx/VfxPrimitives';
+import { MapPin, Navigation, Clock, ExternalLink, Globe } from 'lucide-react';
+import { COMPANY_INFO, OFFICE_LOCATION } from '../data/contactData';
+import { InkReveal, MagneticButton } from '../vfx/VfxPrimitives';
 
 export const OfficeLocation: React.FC<{ reducedMotion: boolean }> = ({ reducedMotion }) => {
   return (
@@ -11,29 +11,25 @@ export const OfficeLocation: React.FC<{ reducedMotion: boolean }> = ({ reducedMo
           <div className="section-header-dark">
             <span className="section-kicker">OFFICE LOCATION</span>
             <h2 className="section-title-dark">
-              Visit <span className="text-accent">{COMPANY_INFO.shortName}</span>
+              Connect with us in{' '}
+              <span className="text-accent">{OFFICE_LOCATION.cityRegion}</span>
             </h2>
             <p className="section-lead-dark">
-              Our Google Maps embed and Get Directions module are ready for our exact
-              verified office address.
+              Based in {OFFICE_LOCATION.cityRegion}, {COMPANY_INFO.name} partners with
+              ambitious brands across India and globally.
             </p>
           </div>
         </InkReveal>
 
-        <div className="location-card">
+        <div className="location-card editorial-map-card">
           <div className="location-details-col">
             <div className="location-pin-badge">
-              <MapPin size={22} className="text-accent" />
-              <span>Exact Office Location Pending</span>
+              <MapPin size={18} className="text-accent" />
+              <span>{OFFICE_LOCATION.cityRegion}</span>
             </div>
 
-            <h3>Awaiting Official Office Coordinates</h3>
-            <p>
-              To guarantee 100% accuracy, we never display guessed or approximate map
-              locations. Once the exact Zenrise DigiTech Pvt. Ltd. office address or Google
-              Maps link is provided, the interactive map and one-click{' '}
-              <strong>Get Directions</strong> button will appear here.
-            </p>
+            <h3>{COMPANY_INFO.shortName} Studio</h3>
+            <p>{OFFICE_LOCATION.note}</p>
 
             <div className="location-meta-list">
               <div className="location-meta-item">
@@ -41,21 +37,51 @@ export const OfficeLocation: React.FC<{ reducedMotion: boolean }> = ({ reducedMo
                 <span>Mon – Sat · Direct calls &amp; WhatsApp active</span>
               </div>
               <div className="location-meta-item">
-                <Navigation size={16} className="text-accent" />
-                <span>Get Directions · Pending exact address</span>
+                <Globe size={16} className="text-accent" />
+                <a
+                  href={COMPANY_INFO.officialWebsite}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="location-inline-link"
+                >
+                  {COMPANY_INFO.officialWebsite}
+                </a>
               </div>
+            </div>
+
+            <div className="location-actions-row">
+              <MagneticButton
+                asLinkHref={OFFICE_LOCATION.directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary-sm"
+                reducedMotion={reducedMotion}
+              >
+                <Navigation size={15} />
+                <span>Get Directions</span>
+              </MagneticButton>
+
+              <a
+                href={OFFICE_LOCATION.viewMapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost-sm"
+              >
+                <span>View on Google Maps</span>
+                <ExternalLink size={14} />
+              </a>
             </div>
           </div>
 
-          <div className="location-map-placeholder" role="region" aria-label="Office map placeholder">
-            <div className="map-grid-bg" aria-hidden="true" />
-            <div className="map-placeholder-content">
-              <div className="map-pulse-pin">
-                <MapPin size={28} />
-              </div>
-              <strong>Google Maps Embed Ready</strong>
-              <span>Provide exact office address or Maps URL to activate live map &amp; directions</span>
-            </div>
+          <div className="location-map-frame-wrap">
+            <iframe
+              title={`Google Map of ${OFFICE_LOCATION.cityRegion}`}
+              src={OFFICE_LOCATION.embedUrl}
+              className="location-map-iframe"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
           </div>
         </div>
       </div>

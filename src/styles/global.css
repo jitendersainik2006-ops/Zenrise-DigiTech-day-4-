@@ -305,11 +305,24 @@ button {
    B. HERO SECTION
    ========================================================== */
 .hero-section {
+  position: relative;
   border-bottom: 1px solid var(--color-border-dark);
 }
 
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 30%, transparent 100%);
+}
+
 .hero-flashlight-wrap {
-  padding: 4.5rem 0 5rem;
+  padding: 5.25rem 0 5.5rem;
 }
 
 .hero-grid {
@@ -397,11 +410,14 @@ button {
 }
 
 .hero-studio-card {
-  background: linear-gradient(155deg, rgba(30, 30, 30, 0.95), rgba(20, 20, 20, 0.98));
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  position: relative;
+  background: linear-gradient(155deg, rgba(34, 34, 38, 0.92), rgba(18, 18, 20, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--radius-xl);
-  padding: 1.75rem;
-  box-shadow: var(--shadow-card);
+  padding: 1.9rem;
+  box-shadow:
+    0 32px 70px -18px rgba(0, 0, 0, 0.72),
+    0 0 48px -18px rgba(255, 82, 42, 0.22);
 }
 
 .studio-card-head {
@@ -1026,10 +1042,11 @@ button {
 
 .form-card-light {
   background: var(--color-white);
-  border: 1px solid var(--color-border-light);
+  border: 1px solid rgba(20, 20, 20, 0.08);
+  border-top: 3px solid var(--color-orange-red);
   border-radius: var(--radius-xl);
-  padding: 2.25rem;
-  box-shadow: var(--shadow-light);
+  padding: 2.4rem;
+  box-shadow: 0 28px 65px -20px rgba(20, 20, 20, 0.14);
 }
 
 .form-row-two {
@@ -1157,15 +1174,69 @@ button {
   background: var(--color-deep-black);
 }
 
+.btn-ghost-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.05rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--color-white);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.btn-ghost-sm:hover {
+  border-color: var(--color-orange-red);
+  background: rgba(255, 82, 42, 0.14);
+}
+
 .location-card {
   display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: 1.75rem;
-  background: var(--color-secondary-black);
-  border: 1px solid var(--color-border-dark);
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 2rem;
+  background: linear-gradient(155deg, rgba(30, 30, 32, 0.98), rgba(20, 20, 22, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--radius-xl);
-  padding: 2rem;
+  padding: 2.15rem;
   align-items: center;
+  box-shadow: var(--shadow-card);
+}
+
+.location-inline-link {
+  color: #e4e4e7;
+  transition: color 0.2s ease;
+}
+
+.location-inline-link:hover {
+  color: var(--color-orange-red);
+}
+
+.location-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.location-map-frame-wrap {
+  position: relative;
+  width: 100%;
+  min-height: 320px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(255, 82, 42, 0.28);
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.65);
+  background: #141414;
+}
+
+.location-map-iframe {
+  display: block;
+  width: 100%;
+  height: 340px;
+  border: 0;
 }
 
 .location-pin-badge {
@@ -1257,7 +1328,8 @@ button {
    G. FINAL CTA & FOOTER
    ========================================================== */
 .final-cta-section {
-  padding: 5rem 0;
+  position: relative;
+  padding: 5.5rem 0;
   border-top: 1px solid var(--color-border-dark);
   border-bottom: 1px solid var(--color-border-dark);
 }
@@ -1302,8 +1374,8 @@ button {
 }
 
 .site-footer {
-  background: #0e0e0f;
-  padding: 3.75rem 0 2rem;
+  background: linear-gradient(180deg, #111113 0%, #0b0b0c 100%);
+  padding: 4rem 0 2.25rem;
 }
 
 .footer-grid {

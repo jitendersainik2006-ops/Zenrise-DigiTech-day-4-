@@ -245,11 +245,11 @@ export const PhysicsWindStudio: React.FC<PhysicsWindStudioProps> = ({
       orange: Math.random() > 0.55,
     }));
 
-    // Precompute scatter vectors for each word
+    // Precompute scatter vectors for each word (bounded so pills stay readable inside stage)
     const wordVectors = WIND_WORDS.map((w, i) => ({
-      dx: (70 + Math.random() * 140) * w.weight,
-      dy: ((i % 2 === 0 ? -1 : 1) * (18 + Math.random() * 42)) * w.weight,
-      rot: (i % 2 === 0 ? 1 : -1) * (6 + Math.random() * 14),
+      dx: (36 + Math.random() * 68) * w.weight,
+      dy: ((i % 2 === 0 ? -1 : 1) * (14 + Math.random() * 32)) * w.weight,
+      rot: (i % 2 === 0 ? 1 : -1) * (4 + Math.random() * 10),
     }));
 
     wordRefs.current.forEach((el) => {
